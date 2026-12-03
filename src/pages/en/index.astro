@@ -3,17 +3,17 @@ import Layout from '../../layouts/Layout.astro';
 import Site from '../../components/Site.astro';
 
 const t = {
-  nav: { method: 'Method', caseStudy: 'Case study', work: 'Work', contact: 'Contact' },
+  nav: { method: 'Method', caseStudy: 'Case study', work: 'Work', faq: 'FAQ', contact: 'Contact' },
   eyebrow: 'AI studio · Belgium',
   h1: ['Fewer', 'repetitive tasks.', 'More time for your craft.'],
-  heroSub: 'We build custom apps and automate your recurring tasks with AI.',
+  heroSub: 'We automate your repetitive tasks, like data entry, and build custom apps with AI.',
   heroCta: 'Write to us',
   heroLink: 'See a real case',
   methodLabel: 'Method',
   methodTitle: ['AI can do anything, they say.', 'We help you find where to start.'],
   steps: [
-    { n: '01', title: 'Spot', text: 'Together we find the task that keeps coming back and eats your time.' },
-    { n: '02', title: 'Build', text: 'A custom app or an automation. Fixed price, agreed before we start.' },
+    { n: '01', title: 'Spot', text: 'Together we find the repetitive task that eats your time: data entry, retyping, follow-ups.' },
+    { n: '02', title: 'Build', text: 'A custom app or an automation. Every case is studied on its own, with no off-the-shelf answer.' },
     { n: '03', title: 'Use', text: 'Your team uses it every day. We adjust until it runs smoothly.' },
   ],
   caseLabel: 'Case study · Events · Hospitality',
@@ -61,8 +61,81 @@ const t = {
       desc: 'The highway passengers’ game.',
     },
   ],
+  faqLabel: 'FAQ',
+  faqTitle: ['AI, minus the promises.', 'Let’s set the record straight.'],
+  faqSource: 'Source',
+  faq: [
+    {
+      q: 'You just plug in Claude or ChatGPT, right?',
+      a: 'No. The model is the easy part. The real work is understanding how your team operates, connecting the tool to your data and software, and planning for the awkward cases. According to an MIT report (2025), about 95% of generative AI pilots in companies have no measurable effect on results. The cause is not model quality but how the tools are integrated into real work.',
+      src: { label: 'MIT report “The GenAI Divide”, summarised by Fortune', href: 'https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/' },
+    },
+    {
+      q: 'Will AI do everything on its own?',
+      a: 'Not today. Gartner predicts that more than 40% of agentic AI projects will be cancelled by the end of 2027: rising costs, unclear value, poorly controlled risks. In our tools, the machine prepares and a person reviews and approves anything that commits you: a quote, an invoice, a message to a client.',
+      src: { label: 'Gartner, June 2025', href: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027' },
+    },
+    {
+      q: 'Why do so many AI projects fail?',
+      a: 'RAND interviewed dozens of practitioners and names five causes: a problem misunderstood from the start (the most common), missing data, weak infrastructure, a task too hard for today’s AI, and technology chosen for its own sake. Almost none of them is about the model.',
+      src: { label: 'RAND, 2024', href: 'https://www.rand.org/pubs/research_reports/RRA2680-1.html' },
+    },
+    {
+      q: 'What do I actually gain?',
+      a: 'Time. The best candidates are repetitive tasks: data entry, retyping from one piece of software to another, sorting e-mails, follow-ups. The MIT report also places the best returns in back-office automation, not in marketing.',
+      src: { label: 'MIT report “The GenAI Divide”, summarised by Fortune', href: 'https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/' },
+    },
+    {
+      q: 'Do you need AI everywhere?',
+      a: 'No. A simple rule often does better: more reliable, cheaper, and you can explain why it decided. We add AI where it really brings something.',
+    },
+    {
+      q: 'Does AI get things wrong?',
+      a: 'Yes. It can give a wrong answer with great confidence. For anything that matters we plan a human review, clear limits on what the tool may do alone, and a record of every action.',
+    },
+    {
+      q: 'Am I already late?',
+      a: 'No. In 2025, 34.5% of Belgian companies with 10 or more people used at least one AI technology, according to Statbel. Nearly two in three have not started, and many of those who have are still testing.',
+      src: { label: 'Statbel, ICT survey 2025', href: 'https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises' },
+    },
+    {
+      q: 'Will my team be replaced?',
+      a: 'That is not the goal. Our tools remove data entry, retyping and chasing information. Decisions, client relationships and the craft stay with people.',
+    },
+    {
+      q: 'Where do I start?',
+      a: 'With one task: the one that comes back every week and nobody enjoys. We look at it together, build small, your team uses it, then we extend. Every case is studied on its own: there is no ready-made formula.',
+    },
+  ],
   contactLabel: 'Contact',
-  contactTitle: ['A task eating your time?', 'Let’s talk.'],
+  contactTitle: ['A task eating your time?', 'Let’s see if it’s feasible.'],
+  contactIntro:
+    'A €20 AI subscription is not enough to automate a business: your tools, your data and your team have to be connected. Answer these few questions and we will tell you honestly what is possible.',
+  form: {
+    steps: ['The task', 'The context', 'You'],
+    task: { label: 'Which task do you want to automate or simplify?', ph: 'E.g. we retype every order received by e-mail into our software…' },
+    frequency: { label: 'How often does it come back?', options: ['Every day', 'Every week', 'Every month', 'Now and then'] },
+    time: { label: 'Time lost per week, roughly', options: ['Under 2 h', '2 to 5 h', '5 to 10 h', 'Over 10 h'] },
+    people: { label: 'How many people do this task?', options: ['1', '2 to 5', '6 to 20', 'Over 20'] },
+    sources: { label: 'Where does the information live today?', hint: 'Several answers possible', options: ['E-mails', 'WhatsApp', 'Excel or Sheets', 'Paper', 'Business software', 'Other'] },
+    tools: { label: 'Which software do you use?', ph: 'Point of sale, accounting, scheduling, booking…' },
+    goal: { label: 'What would the ideal result look like?', ph: 'E.g. the order lands in the software by itself, we only check it.' },
+    name: 'Full name',
+    company: 'Company',
+    sector: { label: 'Industry', options: ['Hospitality', 'Retail', 'Services', 'Construction and trades', 'Healthcare', 'Other'] },
+    email: 'E-mail',
+    phone: 'Phone',
+    optional: 'optional',
+    next: 'Continue',
+    back: 'Back',
+    send: 'Send for a feasibility study',
+    sending: 'Sending…',
+    privacy: 'We only use this information to reply to you.',
+    successTitle: 'Got it.',
+    successText: 'We will look at feasibility and answer honestly, even if the answer is no.',
+    error: 'Sending failed. Try again, or write to us at',
+    noscript: 'The form needs JavaScript. You can also write to us at',
+  },
   footNote: 'Born in hospitality, open to every industry.',
 };
 ---
@@ -71,6 +144,7 @@ const t = {
   title="Duma Studio AI — Custom apps and AI automation in Belgium"
   description="Duma Studio AI builds custom apps and automates recurring tasks with AI. A Belgian studio, born in hospitality, open to every industry."
   lang="en"
+  faq={t.faq}
 >
   <Site lang="en" altHref="/" altLabel="FR" t={t} />
 </Layout>

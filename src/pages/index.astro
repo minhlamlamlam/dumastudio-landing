@@ -3,17 +3,17 @@ import Layout from '../layouts/Layout.astro';
 import Site from '../components/Site.astro';
 
 const t = {
-  nav: { method: 'Méthode', caseStudy: 'Cas concret', work: 'Projets', contact: 'Contact' },
+  nav: { method: 'Méthode', caseStudy: 'Cas concret', work: 'Projets', faq: 'FAQ', contact: 'Contact' },
   eyebrow: 'Studio IA · Belgique',
   h1: ['Moins de tâches', 'répétitives.', 'Plus de temps pour ton métier.'],
-  heroSub: 'On conçoit des apps sur mesure et on automatise tes tâches récurrentes avec l’IA.',
+  heroSub: 'On automatise tes tâches répétitives, comme l’encodage, et on conçoit des apps sur mesure avec l’IA.',
   heroCta: 'Écris-nous',
   heroLink: 'Voir un cas concret',
   methodLabel: 'Méthode',
   methodTitle: ['L’IA peut tout faire, paraît-il.', 'On t’aide à trouver par où commencer.'],
   steps: [
-    { n: '01', title: 'Repérer', text: 'On cherche avec toi la tâche qui revient sans cesse et qui te coûte du temps.' },
-    { n: '02', title: 'Construire', text: 'Une app sur mesure ou une automatisation. Au forfait, prix fixé avant de démarrer.' },
+    { n: '01', title: 'Repérer', text: 'On cherche avec toi la tâche répétitive qui te coûte du temps : encodage, ressaisie, relances.' },
+    { n: '02', title: 'Construire', text: 'Une app sur mesure ou une automatisation. Chaque cas est étudié à part, sans solution toute faite.' },
     { n: '03', title: 'Utiliser', text: 'Ton équipe s’en sert au quotidien. On ajuste jusqu’à ce que ça roule.' },
   ],
   caseLabel: 'Cas concret · Événements · HORECA',
@@ -61,8 +61,81 @@ const t = {
       desc: 'Le jeu des passagers sur l’autoroute.',
     },
   ],
+  faqLabel: 'FAQ',
+  faqTitle: ['L’IA, sans les promesses.', 'Remettons les pendules à l’heure.'],
+  faqSource: 'Source',
+  faq: [
+    {
+      q: 'Il suffit de brancher Claude ou ChatGPT, non ?',
+      a: 'Non. Le modèle est la partie facile. Le vrai travail, c’est de comprendre comment ton équipe fonctionne, de relier l’outil à tes données et à tes logiciels, et de prévoir les cas tordus. Selon un rapport du MIT (2025), environ 95 % des pilotes d’IA générative en entreprise n’ont aucun effet mesurable sur les résultats. La cause n’est pas la qualité des modèles, mais leur intégration dans le travail réel.',
+      src: { label: 'Rapport MIT « The GenAI Divide », résumé par Fortune', href: 'https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/' },
+    },
+    {
+      q: 'L’IA va-t-elle tout faire toute seule ?',
+      a: 'Pas aujourd’hui. Gartner prévoit que plus de 40 % des projets d’agents IA seront abandonnés d’ici fin 2027 : coûts qui grimpent, valeur floue, risques mal maîtrisés. Dans nos outils, la machine prépare et une personne relit et valide tout ce qui engage : un devis, une facture, un message à un client.',
+      src: { label: 'Gartner, juin 2025', href: 'https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027' },
+    },
+    {
+      q: 'Pourquoi tant de projets IA échouent ?',
+      a: 'RAND a interrogé des dizaines de spécialistes et retient cinq causes : un problème mal compris au départ (la plus fréquente), des données manquantes, une infrastructure insuffisante, une tâche trop difficile pour l’IA actuelle, et une technologie choisie pour elle-même. Presque aucune ne concerne le modèle.',
+      src: { label: 'RAND, 2024', href: 'https://www.rand.org/pubs/research_reports/RRA2680-1.html' },
+    },
+    {
+      q: 'Qu’est-ce que j’y gagne, concrètement ?',
+      a: 'Du temps. Les meilleures candidates sont les tâches répétitives : l’encodage, la ressaisie d’un logiciel à l’autre, le tri des mails, les relances. Le rapport du MIT situe d’ailleurs les meilleurs retours dans l’automatisation des tâches administratives, pas dans le marketing.',
+      src: { label: 'Rapport MIT « The GenAI Divide », résumé par Fortune', href: 'https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo/' },
+    },
+    {
+      q: 'Faut-il de l’IA partout ?',
+      a: 'Non. Une règle simple fait souvent mieux : plus fiable, moins chère, et on sait expliquer pourquoi elle a décidé. On ajoute de l’IA là où elle apporte vraiment quelque chose.',
+    },
+    {
+      q: 'L’IA se trompe-t-elle ?',
+      a: 'Oui. Elle peut donner une réponse fausse avec beaucoup d’assurance. Pour tout ce qui compte, on prévoit donc une relecture humaine, des limites claires sur ce que l’outil peut faire seul, et une trace de chaque action.',
+    },
+    {
+      q: 'Est-ce que je suis déjà en retard ?',
+      a: 'Non. En 2025, 34,5 % des entreprises belges de 10 personnes ou plus utilisaient au moins une technologie d’IA, selon Statbel. Près de deux sur trois n’ont donc pas commencé, et beaucoup de celles qui ont commencé en sont au stade du test.',
+      src: { label: 'Statbel, enquête TIC 2025', href: 'https://statbel.fgov.be/en/themes/enterprises/ict-and-e-commerce-enterprises' },
+    },
+    {
+      q: 'Mon équipe va-t-elle être remplacée ?',
+      a: 'Ce n’est pas le but. Nos outils enlèvent l’encodage, la ressaisie et la chasse aux informations. Les décisions, la relation client et le métier restent chez les personnes.',
+    },
+    {
+      q: 'Par où commencer ?',
+      a: 'Par une seule tâche : celle qui revient chaque semaine et que personne n’aime faire. On la regarde ensemble, on construit petit, ton équipe l’utilise, puis on élargit. Chaque cas est étudié à part : il n’y a pas de formule toute faite.',
+    },
+  ],
   contactLabel: 'Contact',
-  contactTitle: ['Une tâche te fait perdre du temps ?', 'Parlons-en.'],
+  contactTitle: ['Une tâche te fait perdre du temps ?', 'Voyons si c’est faisable.'],
+  contactIntro:
+    'Un abonnement IA à 20 € ne suffit pas à automatiser un métier : il faut relier tes outils, tes données et ton équipe. Réponds à ces quelques questions, on te dit franchement ce qui est possible.',
+  form: {
+    steps: ['La tâche', 'Le contexte', 'Toi'],
+    task: { label: 'Quelle tâche veux-tu automatiser ou simplifier ?', ph: 'Ex. : on réencode chaque commande reçue par e-mail dans notre logiciel…' },
+    frequency: { label: 'Elle revient à quelle fréquence ?', options: ['Tous les jours', 'Chaque semaine', 'Chaque mois', 'De temps en temps'] },
+    time: { label: 'Temps perdu par semaine, à peu près', options: ['Moins de 2 h', '2 à 5 h', '5 à 10 h', 'Plus de 10 h'] },
+    people: { label: 'Combien de personnes font cette tâche ?', options: ['1', '2 à 5', '6 à 20', 'Plus de 20'] },
+    sources: { label: 'Où sont les informations aujourd’hui ?', hint: 'Plusieurs choix possibles', options: ['E-mails', 'WhatsApp', 'Excel ou Sheets', 'Papier', 'Logiciel métier', 'Autre'] },
+    tools: { label: 'Quels logiciels utilises-tu ?', ph: 'Caisse, comptabilité, planning, réservation…' },
+    goal: { label: 'À quoi ressemblerait le résultat idéal ?', ph: 'Ex. : la commande arrive toute seule dans le logiciel, on n’a plus qu’à vérifier.' },
+    name: 'Prénom et nom',
+    company: 'Société',
+    sector: { label: 'Secteur', options: ['HORECA', 'Commerce', 'Services', 'Construction et artisanat', 'Santé', 'Autre'] },
+    email: 'E-mail',
+    phone: 'Téléphone',
+    optional: 'facultatif',
+    next: 'Continuer',
+    back: 'Retour',
+    send: 'Envoyer pour étude de faisabilité',
+    sending: 'Envoi…',
+    privacy: 'On utilise ces informations uniquement pour te répondre.',
+    successTitle: 'Bien reçu.',
+    successText: 'On regarde la faisabilité et on te répond franchement, même si la réponse est non.',
+    error: 'L’envoi n’a pas fonctionné. Réessaie, ou écris-nous à',
+    noscript: 'Le formulaire a besoin de JavaScript. Tu peux aussi nous écrire à',
+  },
   footNote: 'Né dans l’HORECA, ouvert à tous les secteurs.',
 };
 ---
@@ -71,6 +144,7 @@ const t = {
   title="Duma Studio AI — Apps sur mesure et automatisation IA en Belgique"
   description="Duma Studio AI conçoit des apps sur mesure et automatise les tâches récurrentes avec l’IA. Studio belge, né dans l’HORECA, ouvert à tous les secteurs."
   lang="fr"
+  faq={t.faq}
 >
   <Site lang="fr" altHref="/en/" altLabel="EN" t={t} />
 </Layout>

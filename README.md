@@ -3,11 +3,11 @@
 Site vitrine one-page de **Duma Studio AI** (anciennement « DU MA App Studio »), bilingue FR/EN.
 
 - **Production :** https://www.dumastudio.app (aussi `dumastudio.app`, `duma.wtf`) — version anglaise sur `/en`
-- **Stack :** Astro 7 (sortie statique) + îles React pour les effets WebGL, hébergé sur Vercel (Node 22)
+- **Stack :** Astro 7 (pages statiques + une fonction serveur pour le formulaire, via `@astrojs/vercel`) + îles React pour les effets WebGL, hébergé sur Vercel (Node 22)
 
 ## État des lieux (décembre 2026)
 
-**Marque** — Duma Studio AI : studio belge qui conçoit des apps sur mesure et automatise les tâches récurrentes avec l'IA. Né dans l'HORECA, ouvert à tous les secteurs. On parle en « nous », on tutoie, textes courts. Les anciens slogans (« Apps with attitude », « Made to create ») sont retirés. Pas encore de clients externes : le site ne revendique que du développement interne.
+**Marque** — Duma Studio AI : studio belge qui conçoit des apps sur mesure et automatise les tâches récurrentes avec l'IA. Né dans l'HORECA, ouvert à tous les secteurs. On parle en « nous », on tutoie, textes courts. Message central : le gain de temps sur les tâches répétitives comme l'encodage. Pas de mention de forfait ni de prix : chaque cas est étudié à part. Les anciens slogans (« Apps with attitude », « Made to create ») sont retirés. Pas encore de clients externes : le site ne revendique que du développement interne.
 
 **Design** — one-pager sombre et sobre : fond `#0A0A0B`, texte `#EDEAE4`, un seul accent orange `#FF4A1C`. Polices : Geist, Instrument Serif (italiques d'accent), Geist Mono (étiquettes).
 
@@ -22,13 +22,14 @@ Tout s'immobilise si `prefers-reduced-motion`.
 
 **Structure de la page** (`src/components/Site.astro`) :
 
-1. Nav flottante en verre (Méthode, Cas concret, Projets, Contact, FR/EN)
+1. Nav flottante en verre (Méthode, Cas concret, Projets, FAQ, Contact, FR/EN)
 2. Hero : accroche, bouton e-mail, logo métal liquide sur dégradé
 3. Méthode en trois étapes (Repérer, Construire, Utiliser)
 4. Cas concret Événements/HORECA : schéma animé, avant/après, deux encadrés (« Le devis », « La facture »)
 5. Projets en liste (vignette en couleur au survol)
-6. Contact : adresse e-mail sur dégradé
-7. Footer : logo, mentions légales
+6. FAQ « L'IA, sans les promesses » : 9 questions en accordéon
+7. Contact : formulaire de faisabilité en trois étapes, sur dégradé
+8. Footer : logo, mentions légales
 
 **Projets présentés :**
 
@@ -51,13 +52,33 @@ Règles de rédaction décidées pour ce cas :
 - Pas de mention d'IA dans ce cas : le tri et les devis fonctionnent par règles, pas par IA.
 - Peppol : écrire « via le logiciel de facturation relié », jamais « certifié Peppol ». La seule donnée légale affichée est l'obligation de facture électronique entre entreprises belges depuis le 1er janvier 2026.
 
+**FAQ** — angle : remettre les pendules à l'heure sur la facilité supposée de l'IA (« il suffit de brancher Claude »). Les chiffres cités ont une source affichée sous la réponse :
+
+| Affirmation | Source |
+|---|---|
+| Environ 95 % des pilotes d'IA générative sans effet mesurable | Rapport MIT « The GenAI Divide » (2025), via Fortune. Base modeste (150 entretiens, 350 salariés, 300 déploiements) : chiffre indicatif. |
+| Plus de 40 % des projets d'agents IA abandonnés d'ici fin 2027 | Communiqué Gartner, 25 juin 2025 (prévision). |
+| Meilleurs retours dans l'automatisation des tâches administratives | Même rapport MIT. |
+| Cinq causes d'échec des projets IA | Rapport RAND RRA2680-1 (2024). |
+| 34,5 % des entreprises belges (10 personnes ou plus) utilisent l'IA en 2025 | Statbel, enquête TIC 2025. |
+
+Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq` de `Layout.astro`). À revoir quand ces chiffres vieillissent.
+
+**Formulaire de contact** — il remplace l'adresse e-mail. Son but est d'évaluer la faisabilité, pas de vendre : l'introduction rappelle qu'un abonnement IA à 20 € ne suffit pas à automatiser un métier. Trois étapes : la tâche (description, fréquence, temps perdu par semaine), le contexte (personnes concernées, où sont les informations, logiciels, résultat idéal), les coordonnées. Pas de question sur le budget.
+
+- Envoi : `src/pages/api/contact.ts` (seul code serveur du site) valide les champs puis envoie un e-mail à `support@dumastudio.app` par l'API Resend, avec l'adresse du visiteur en réponse.
+- Variables d'environnement Vercel : `RESEND_API_KEY` (obligatoire, type secret, production). Facultatives : `CONTACT_TO`, `CONTACT_FROM` (par défaut `formulaire@dumastudio.app`, domaine à garder validé dans Resend).
+- Anti-spam : champ piège `website` et contrôle de l'origine. Pas de limite de débit.
+- Resend est utilisé avec le compte existant, pas via la Marketplace Vercel (qui imposait une offre payante).
+
 **Points ouverts :**
 
 - Teinte du dégradé à valider sur écran réel : elle tirait vers le rouge dans les captures automatiques (réglage : `color1` dans `Fx.tsx`).
 - Poids : le fichier des effets fait environ 1,2 Mo avant compression (three.js). Il se charge après le texte.
+- `npm audit` : 4 alertes « élevées » dans des outils de compilation amenés par `@astrojs/vercel` (`tar`, `path-to-regexp`), sans correctif disponible ; rien n'est servi aux visiteurs.
 - three.js figé en 0.186 tant que shadergradient ne supporte pas la 0.187. TypeScript reste en 5.x.
 - Image de partage `public/og.jpg` en français uniquement (servie aussi sur `/en/`).
-- SEO de fond : peu de texte (environ 360 mots par page), pas de ville, une seule page.
+- SEO de fond : pas de ville, une seule page (la FAQ a porté le texte à environ 820 mots).
 - Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-black.png`, `dumastudio-logo-transp.png` (ancienne image de partage, gardée pour les anciens liens), `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`.
 
 **Historique**
@@ -80,6 +101,16 @@ Tous les textes sont dans l'objet `t` de `src/pages/index.astro` (FR) et `src/pa
 3. Mettre à jour la liste `hasPart` du JSON-LD dans `src/layouts/Layout.astro`.
 4. Mettre à jour le tableau « Projets présentés » de ce README.
 
+### Modifier la FAQ
+
+Tableau `faq` dans les deux fichiers de page : `q` (question), `a` (réponse en texte simple, reprise telle quelle dans les données structurées) et `src` facultatif (`label`, `href`) pour le lien de source. La première question est ouverte par défaut. Toute donnée chiffrée doit avoir sa source.
+
+### Modifier le formulaire
+
+- Libellés et choix : objet `form` dans les deux fichiers de page.
+- Ajouter une question : l'ajouter dans `Site.astro` (attribut `name`), puis dans `src/pages/api/contact.ts` (objet `d` et tableau `rows`) pour qu'elle arrive dans l'e-mail.
+- Tester en local : `npm run dev`, puis envoyer le formulaire. Sans `RESEND_API_KEY` locale, la fonction répond « not_configured » et le message d'erreur s'affiche : c'est normal.
+
 ### Changer le cas concret
 
 - Textes : clés `caseLabel`, `caseTitle`, `before`, `after`, `highlights`, `caseNote` et `flow` dans les deux fichiers de page.
@@ -96,7 +127,7 @@ Tous les textes sont dans l'objet `t` de `src/pages/index.astro` (FR) et `src/pa
 
 - **three.js** : ne pas monter au-delà de 0.186 sans tester, le dégradé devient noir (erreur `cube_uv_reflection_fragment` dans la console).
 - **Marges des paragraphes** : `Site.astro` remet à zéro les marges avec `.duma h1, .duma h2, .duma h3, .duma p`. Une règle à une seule classe (`.ma-classe { margin: … }`) est ignorée ; écrire `.duma .ma-classe`. Même chose pour la couleur des liens (`.duma a`).
-- **Vérifier le rendu** : `npm run build` puis `npm run preview`. Les effets WebGL ne se voient que dans un vrai navigateur.
+- **Vérifier le rendu** : `npm run dev` (avec l'adaptateur Vercel, `npm run preview` ne sert plus le site). Les effets WebGL ne se voient que dans un vrai navigateur.
 - **Déploiement** : tout push sur `main` part en production.
 
 ## Développement
@@ -104,8 +135,7 @@ Tous les textes sont dans l'objet `t` de `src/pages/index.astro` (FR) et `src/pa
 ```bash
 npm install
 npm run dev       # serveur local
-npm run build     # astro check + build dans dist/
-npm run preview   # prévisualiser le build
+npm run build     # astro check + build (sortie dans .vercel/output)
 ```
 
 ## Déploiement

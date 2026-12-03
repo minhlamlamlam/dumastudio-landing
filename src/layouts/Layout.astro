@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   lang?: 'fr' | 'en';
+  faq?: { q: string; a: string }[];
 }
 
-const { title, description, lang = 'fr' } = Astro.props;
+const { title, description, lang = 'fr', faq = [] } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.jpg', Astro.site);
 const logoImage = new URL('/icon-512.png', Astro.site);
@@ -49,8 +50,8 @@ const jsonLd = {
         serviceType: 'Workflow automation with AI',
         description:
           lang === 'fr'
-            ? 'Automatisation des tâches répétitives d’une équipe, avec l’IA quand elle est utile. Prix au forfait.'
-            : 'Automation of a team’s repetitive tasks, with AI where it helps. Fixed price.',
+            ? 'Automatisation des tâches répétitives d’une équipe (encodage, ressaisie, tri, relances) pour gagner du temps, avec l’IA quand elle est utile. Chaque cas est étudié à part.'
+            : 'Automation of a team’s repetitive tasks (data entry, retyping, sorting, follow-ups) to save time, with AI where it helps. Every case is studied on its own.',
       },
     ].map((s) => ({
       '@type': 'Service',
@@ -109,6 +110,21 @@ const jsonLd = {
         },
       ],
     },
+    ...(faq.length
+      ? [
+          {
+            '@type': 'FAQPage',
+            '@id': `${canonicalURL}#faq`,
+            inLanguage: lang,
+            isPartOf: { '@id': 'https://www.dumastudio.app/#website' },
+            mainEntity: faq.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+        ]
+      : []),
   ],
 };
 ---

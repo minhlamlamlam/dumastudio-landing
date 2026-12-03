@@ -12,7 +12,7 @@ interface Project {
 }
 
 interface Strings {
-  nav: { method: string; caseStudy: string; work: string; contact: string };
+  nav: { method: string; caseStudy: string; work: string; faq: string; contact: string };
   eyebrow: string;
   h1: string[];
   heroSub: string;
@@ -31,8 +31,38 @@ interface Strings {
   workLabel: string;
   workTitle: string;
   projects: Project[];
+  faqLabel: string;
+  faqTitle: string[];
+  faqSource: string;
+  faq: { q: string; a: string; src?: { label: string; href: string } }[];
   contactLabel: string;
   contactTitle: string[];
+  contactIntro: string;
+  form: {
+    steps: string[];
+    task: { label: string; ph: string };
+    frequency: { label: string; options: string[] };
+    time: { label: string; options: string[] };
+    people: { label: string; options: string[] };
+    sources: { label: string; hint: string; options: string[] };
+    tools: { label: string; ph: string };
+    goal: { label: string; ph: string };
+    name: string;
+    company: string;
+    sector: { label: string; options: string[] };
+    email: string;
+    phone: string;
+    optional: string;
+    next: string;
+    back: string;
+    send: string;
+    sending: string;
+    privacy: string;
+    successTitle: string;
+    successText: string;
+    error: string;
+    noscript: string;
+  };
   footNote: string;
 }
 
@@ -45,6 +75,7 @@ interface Props {
 
 const { lang, altHref, altLabel, t } = Astro.props;
 const mail = 'support@dumastudio.app';
+const f = t.form;
 // Wires of the case-study diagram: four inputs converge on one point.
 const wireY = [12.5, 37.5, 62.5, 87.5];
 const barW = [100, 100, 100, 100];
@@ -66,6 +97,7 @@ const noise = 3;
       <a href="#method" class="hide-s">{t.nav.method}</a>
       <a href="#case" class="hide-s">{t.nav.caseStudy}</a>
       <a href="#work" class="hide-s">{t.nav.work}</a>
+      <a href="#faq" class="hide-s">{t.nav.faq}</a>
       <a href="#contact">{t.nav.contact}</a>
       <a href={altHref} class="lang" aria-label={`Switch to ${altLabel}`}>{altLabel}</a>
     </nav>
@@ -82,7 +114,7 @@ const noise = 3;
         </h1>
         <p class="hero-sub">{t.heroSub}</p>
         <div class="hero-actions">
-          <a href={`mailto:${mail}`} class="btn glass">{t.heroCta} <span aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn glass">{t.heroCta} <span aria-hidden="true">→</span></a>
           <a href="#case" class="link">{t.heroLink} <span aria-hidden="true">↓</span></a>
         </div>
       </div>
@@ -184,13 +216,110 @@ const noise = 3;
     </div>
   </section>
 
+  <section id="faq" class="sec faq">
+    <div class="sec-head rv">
+      <span class="label">{t.faqLabel}</span>
+      <h2>{t.faqTitle[0]}<br /><em>{t.faqTitle[1]}</em></h2>
+    </div>
+    <div class="qa">
+      {t.faq.map((f, i) => (
+        <details class="q rv" open={i === 0}>
+          <summary><span class="mono">{String(i + 1).padStart(2, '0')}</span><h3>{f.q}</h3><i aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>{f.a}</p>
+            {f.src && <a href={f.src.href} target="_blank" rel="noopener" class="src mono">{t.faqSource} : {f.src.label} ↗</a>}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
   <section id="contact" class="contact">
     <div class="contact-bg" aria-hidden="true"><Gradient client:visible variant="contact" /></div>
     <div class="contact-in rv">
       <span class="label">{t.contactLabel}</span>
       <h2>{t.contactTitle[0]}<br /><em>{t.contactTitle[1]}</em></h2>
-      <a href={`mailto:${mail}`} class="btn glass big">{mail} <span aria-hidden="true">→</span></a>
+      <p class="contact-intro">{t.contactIntro}</p>
     </div>
+
+    <form class="form glass rv" id="contact-form" action="/api/contact/" method="post" data-lang={lang} data-sending={f.sending} novalidate>
+      <ol class="form-steps mono" aria-hidden="true">
+        {f.steps.map((st, i) => <li class={i === 0 ? 'on' : undefined}><b>{i + 1}</b>{st}</li>)}
+      </ol>
+
+      <fieldset class="step-panel" data-step="0">
+        <label class="fld">
+          <span>{f.task.label}</span>
+          <textarea name="task" rows="4" required minlength="10" maxlength="2000" placeholder={f.task.ph}></textarea>
+        </label>
+        <div class="fld">
+          <span>{f.frequency.label}</span>
+          <div class="chips">
+            {f.frequency.options.map((o, i) => <label class="pick"><input type="radio" name="frequency" value={o} required={i === 0} /><span>{o}</span></label>)}
+          </div>
+        </div>
+        <div class="fld">
+          <span>{f.time.label}</span>
+          <div class="chips">
+            {f.time.options.map((o, i) => <label class="pick"><input type="radio" name="time" value={o} required={i === 0} /><span>{o}</span></label>)}
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="step-panel" data-step="1" hidden>
+        <div class="fld">
+          <span>{f.people.label}</span>
+          <div class="chips">
+            {f.people.options.map((o, i) => <label class="pick"><input type="radio" name="people" value={o} required={i === 0} /><span>{o}</span></label>)}
+          </div>
+        </div>
+        <div class="fld">
+          <span>{f.sources.label} <small>{f.sources.hint}</small></span>
+          <div class="chips">
+            {f.sources.options.map((o) => <label class="pick"><input type="checkbox" name="sources" value={o} /><span>{o}</span></label>)}
+          </div>
+        </div>
+        <label class="fld">
+          <span>{f.tools.label} <small>{f.optional}</small></span>
+          <input type="text" name="tools" maxlength="300" placeholder={f.tools.ph} />
+        </label>
+        <label class="fld">
+          <span>{f.goal.label} <small>{f.optional}</small></span>
+          <input type="text" name="goal" maxlength="500" placeholder={f.goal.ph} />
+        </label>
+      </fieldset>
+
+      <fieldset class="step-panel" data-step="2" hidden>
+        <div class="row2">
+          <label class="fld"><span>{f.name}</span><input type="text" name="name" required maxlength="120" autocomplete="name" /></label>
+          <label class="fld"><span>{f.company}</span><input type="text" name="company" required maxlength="160" autocomplete="organization" /></label>
+        </div>
+        <div class="fld">
+          <span>{f.sector.label}</span>
+          <div class="chips">
+            {f.sector.options.map((o, i) => <label class="pick"><input type="radio" name="sector" value={o} required={i === 0} /><span>{o}</span></label>)}
+          </div>
+        </div>
+        <div class="row2">
+          <label class="fld"><span>{f.email}</span><input type="email" name="email" required maxlength="200" autocomplete="email" /></label>
+          <label class="fld"><span>{f.phone} <small>{f.optional}</small></span><input type="tel" name="phone" maxlength="40" autocomplete="tel" /></label>
+        </div>
+        <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        <p class="privacy">{f.privacy}</p>
+      </fieldset>
+
+      <p class="form-error" role="alert" hidden>{f.error} <a href={`mailto:${mail}`}>{mail}</a>.</p>
+      <div class="form-nav">
+        <button type="button" class="link back" hidden>← {f.back}</button>
+        <button type="button" class="btn solid next">{f.next} <span aria-hidden="true">→</span></button>
+        <button type="submit" class="btn solid send" hidden>{f.send} <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="form-done" role="status" hidden>
+        <h3>{f.successTitle}</h3>
+        <p>{f.successText}</p>
+      </div>
+      <noscript><p class="privacy">{f.noscript} <a href={`mailto:${mail}`}>{mail}</a>.</p></noscript>
+    </form>
   </section>
 
   <footer class="foot">
@@ -222,6 +351,62 @@ const noise = 3;
     { rootMargin: '0px 0px -8% 0px' },
   );
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+  // Contact form: three short steps, then one POST to /api/contact/.
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    const panels = Array.from(form.querySelectorAll<HTMLFieldSetElement>('.step-panel'));
+    const dots = Array.from(form.querySelectorAll<HTMLLIElement>('.form-steps li'));
+    const back = form.querySelector<HTMLButtonElement>('.back')!;
+    const next = form.querySelector<HTMLButtonElement>('.next')!;
+    const send = form.querySelector<HTMLButtonElement>('.send')!;
+    const error = form.querySelector<HTMLElement>('.form-error')!;
+    let step = 0;
+
+    const show = (n: number) => {
+      step = n;
+      panels.forEach((p, i) => (p.hidden = i !== n));
+      dots.forEach((d, i) => d.classList.toggle('on', i <= n));
+      back.hidden = n === 0;
+      next.hidden = n === panels.length - 1;
+      send.hidden = n !== panels.length - 1;
+      error.hidden = true;
+    };
+    const valid = (n: number) => {
+      const fields = Array.from(panels[n].querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea'));
+      const bad = fields.find((el) => !el.checkValidity());
+      bad?.reportValidity();
+      return !bad;
+    };
+
+    next.addEventListener('click', () => valid(step) && show(step + 1));
+    back.addEventListener('click', () => show(step - 1));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!valid(step)) return;
+      const data = new FormData(form);
+      const body: Record<string, unknown> = Object.fromEntries(data.entries());
+      body.sources = data.getAll('sources');
+      body.lang = form.dataset.lang;
+      const label = send.innerHTML;
+      send.disabled = true;
+      send.textContent = form.dataset.sending ?? '…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.classList.add('sent');
+        form.querySelector<HTMLElement>('.form-done')!.hidden = false;
+      } catch {
+        error.hidden = false;
+        send.disabled = false;
+        send.innerHTML = label;
+      }
+    });
+  }
 </script>
 
 <style>
@@ -262,7 +447,7 @@ const noise = 3;
   /* Nav */
   .nav {
     position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 30;
-    width: min(calc(100% - 28px), 920px);
+    width: min(calc(100% - 28px), 980px);
     display: flex; justify-content: space-between; align-items: center;
     padding: 7px 7px 7px 16px; border-radius: 99px;
   }
@@ -408,18 +593,80 @@ const noise = 3;
   .row-go { font-size: 22px; color: var(--dim); transition: color .25s, transform .25s; justify-self: end; }
   .row:hover .row-go { color: var(--acc); transform: translate(3px, -3px); }
 
+  /* FAQ */
+  .qa { border-top: 1px solid var(--line); max-width: 1040px; }
+  .q { border-bottom: 1px solid var(--line); }
+  .q summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 48px 1fr 24px; gap: 16px; align-items: center; padding: 24px 0; }
+  .q summary::-webkit-details-marker { display: none; }
+  .q summary h3 { font-weight: 500; font-size: clamp(20px, 2.1vw, 30px); letter-spacing: -.03em; line-height: 1.15; transition: color .2s; }
+  .q summary:hover h3 { color: var(--acc); }
+  .q summary i { position: relative; width: 16px; height: 16px; justify-self: end; }
+  .q summary i::before, .q summary i::after { content: ''; position: absolute; left: 0; top: 7px; width: 16px; height: 1.5px; background: var(--dim); transition: transform .3s ease; }
+  .q summary i::after { transform: rotate(90deg); }
+  .q[open] summary i::after { transform: rotate(0deg); }
+  .a { padding: 0 40px 28px 64px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+  .a p { font-size: 17px; line-height: 1.55; color: rgba(237, 234, 228, .78); max-width: 720px; }
+  .duma .src { text-transform: none; letter-spacing: 0; font-size: 12px; border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: color .2s; }
+  .duma .src:hover { color: var(--fg); }
+
   /* Contact */
   .contact {
-    position: relative; margin: clamp(90px, 16vh, 180px) clamp(10px, 1.6vw, 24px) 0; min-height: 76vh;
+    position: relative; margin: clamp(90px, 16vh, 180px) clamp(10px, 1.6vw, 24px) 0;
     border-radius: 32px; overflow: hidden; border: 1px solid var(--line);
-    display: flex; align-items: flex-end; padding: clamp(28px, 5vw, 72px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: start;
+    padding: clamp(28px, 5vw, 72px);
   }
   .contact-bg { position: absolute; inset: 0; }
-  .contact-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 11, .1), rgba(10, 10, 11, .55)); }
+  .contact-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 10, 11, .35), rgba(10, 10, 11, .7)); }
   .contact-in { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
   .contact .label { color: var(--fg); }
+  .contact h2 { font-size: clamp(32px, 3.9vw, 62px); }
   .contact h2 em { color: rgba(237, 234, 228, .8); }
-  .btn.big { font-size: clamp(16px, 1.9vw, 26px); padding: clamp(16px, 1.6vw, 24px) clamp(22px, 2.4vw, 36px); letter-spacing: -.01em; }
+  .duma .contact-intro { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: rgba(237, 234, 228, .82); max-width: 460px; }
+
+  /* Form */
+  .form { position: relative; border-radius: 24px; padding: clamp(20px, 2.6vw, 34px); display: flex; flex-direction: column; gap: 22px; background: rgba(12, 12, 14, .62); }
+  .form-steps { list-style: none; margin: 0; padding: 0 0 18px; display: flex; gap: 18px; border-bottom: 1px solid var(--line); font-size: 11.5px; }
+  .form-steps li { display: flex; align-items: center; gap: 8px; opacity: .45; transition: opacity .3s; }
+  .form-steps li.on { opacity: 1; color: var(--fg); }
+  .form-steps b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; border: 1px solid currentColor; font-size: 10.5px; }
+  .form-steps li.on b { background: var(--acc); border-color: var(--acc); color: var(--fg); }
+  .step-panel { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .step-panel[hidden] { display: none; }
+  .fld { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .fld > span { font-size: 14.5px; font-weight: 500; }
+  .fld small { font-weight: 400; font-size: 12px; color: var(--dim); margin-left: 6px; }
+  .form input[type='text'], .form input[type='email'], .form input[type='tel'], .form textarea {
+    width: 100%; font: inherit; font-size: 15.5px; color: var(--fg); background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; padding: 12px 14px; outline: none; transition: border-color .2s, background .2s;
+  }
+  .form textarea { resize: vertical; min-height: 104px; line-height: 1.45; }
+  .form input::placeholder, .form textarea::placeholder { color: rgba(237, 234, 228, .35); }
+  .form input:focus-visible, .form textarea:focus-visible { border-color: var(--acc); background: rgba(255, 255, 255, .08); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pick { position: relative; cursor: pointer; }
+  .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pick span { display: block; font-size: 14px; padding: 9px 14px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, .16); color: rgba(237, 234, 228, .8); transition: background .2s, border-color .2s, color .2s; }
+  .pick:hover span { border-color: rgba(255, 255, 255, .4); }
+  .pick input:checked + span { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+  .pick input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .duma .privacy, .duma .form-error { font-size: 13px; line-height: 1.45; color: var(--dim); }
+  .duma .form-error { color: #ff9a80; }
+  .duma .form-error[hidden] { display: none; }
+  .form-error a, .privacy a { text-decoration: underline; }
+  .form-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .form-nav .back { background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; font-size: 14px; cursor: pointer; padding: 0 0 3px; }
+  .form-nav [hidden] { display: none; }
+  .btn.solid { margin-left: auto; border: 0; cursor: pointer; font: inherit; font-size: 15px; font-weight: 500; background: var(--fg); color: var(--bg); }
+  .btn.solid:hover { background: var(--acc); color: var(--fg); }
+  .btn.solid:disabled { opacity: .6; cursor: progress; transform: none; }
+  .form-done { display: flex; flex-direction: column; gap: 10px; padding: 12px 0; }
+  .form-done[hidden] { display: none; }
+  .form-done h3 { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: clamp(34px, 3.4vw, 48px); line-height: 1; color: var(--acc); }
+  .form-done p { font-size: 17px; line-height: 1.5; color: rgba(237, 234, 228, .82); }
+  .form.sent > :not(.form-done) { display: none; }
 
   /* Footer */
   .foot { padding: 44px var(--pad) 36px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 28px; }
@@ -455,6 +702,7 @@ const noise = 3;
     }
     .record { width: 100%; max-width: 360px; }
     .ba, .hl { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; }
     .ba-col, .ba-col + .ba-col { padding: 24px 0 0; border-left: 0; }
     .ba-col + .ba-col { margin-top: 24px; border-top: 1px solid var(--line); }
     .row { grid-template-columns: 32px 1fr 24px; gap: 10px 14px; }
@@ -467,8 +715,14 @@ const noise = 3;
   }
   @media (max-width: 640px) {
     .hide-s { display: none; }
+    .q summary { grid-template-columns: 30px 1fr 20px; gap: 10px; }
+    .a { padding: 0 0 24px 40px; }
     .foot-legal { align-items: flex-start; }
-    .contact { min-height: 64vh; border-radius: 24px; }
+    .contact { border-radius: 24px; }
+    .row2 { grid-template-columns: 1fr; }
+    .form-nav { flex-wrap: wrap; }
+    .btn.solid { width: 100%; justify-content: center; margin-left: 0; }
+    .form-steps { gap: 12px; }
   }
   @media (prefers-reduced-motion: reduce) {
     :global(.js) .rv { opacity: 1; transform: none; transition: none; }
