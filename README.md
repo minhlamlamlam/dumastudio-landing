@@ -40,7 +40,7 @@ Tout s'immobilise si `prefers-reduced-motion`.
 
 **Textes :** un objet `t` par langue dans `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN).
 
-**SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter, JSON-LD (Organization, WebSite, CollectionPage avec chaque app). Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
+**SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter (image `og.jpg` 1200 × 630), JSON-LD (Organization, deux Service, WebSite, CollectionPage avec chaque app). Adresses avec barre finale partout (`/en/`) : `trailingSlash` dans `astro.config.mjs` et `vercel.json`. Domaines secondaires (`dumastudio.app`, `duma.wtf`) en redirection 301 vers `www.dumastudio.app`, réglée dans Vercel. Favicon et icônes générés à partir du logo sans « APP STUDIO ». Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
 
 **Cas concret** — un outil interne de gestion des événements et privatisations, de la demande à la facture. Le schéma montre le tri des entrées (formulaire, e-mail, réponse client ; la newsletter est écartée), puis la fiche qui avance : demande reçue, devis PDF en FR/NL/EN, accord du client en ligne, facture d'acompte, envoi par e-mail et Peppol.
 
@@ -56,9 +56,9 @@ Règles de rédaction décidées pour ce cas :
 - Teinte du dégradé à valider sur écran réel : elle tirait vers le rouge dans les captures automatiques (réglage : `color1` dans `Fx.tsx`).
 - Poids : le fichier des effets fait environ 1,2 Mo avant compression (three.js). Il se charge après le texte.
 - three.js figé en 0.186 tant que shadergradient ne supporte pas la 0.187. TypeScript reste en 5.x.
-- Image de partage (Open Graph) et favicon : encore les anciens visuels (`dumastudio-logo-transp.png`, `duma-black.png` avec la ligne « APP STUDIO »).
-- URL canonique de la page anglaise en `/en/` alors que hreflang utilise `/en`.
-- Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`.
+- Image de partage `public/og.jpg` en français uniquement (servie aussi sur `/en/`).
+- SEO de fond : peu de texte (environ 360 mots par page), pas de ville, une seule page.
+- Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-black.png`, `dumastudio-logo-transp.png` (ancienne image de partage, gardée pour les anciens liens), `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`.
 
 **Historique**
 

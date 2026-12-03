@@ -9,9 +9,10 @@ interface Props {
 
 const { title, description, lang = 'fr' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/dumastudio-logo-transp.png', Astro.site);
+const ogImage = new URL('/og.jpg', Astro.site);
+const logoImage = new URL('/icon-512.png', Astro.site);
 const frURL = new URL('/', Astro.site);
-const enURL = new URL('/en', Astro.site);
+const enURL = new URL('/en/', Astro.site);
 
 // Structured data — helps search engines & AI answer engines (GEO) understand the site.
 const jsonLd = {
@@ -23,7 +24,8 @@ const jsonLd = {
       name: 'Duma Studio AI',
       alternateName: ['Duma Studio', 'DU MA App Studio'],
       url: 'https://www.dumastudio.app/',
-      logo: ogImage.toString(),
+      logo: logoImage.toString(),
+      image: ogImage.toString(),
       email: 'support@dumastudio.app',
       foundingDate: '2024',
       areaServed: { '@type': 'Country', name: 'Belgium' },
@@ -31,6 +33,35 @@ const jsonLd = {
       description:
         'Belgian AI studio building custom apps and automating recurring tasks for professionals. Born in hospitality (HORECA), open to every industry.',
     },
+    ...[
+      {
+        id: 'custom-apps',
+        name: lang === 'fr' ? 'Apps sur mesure' : 'Custom apps',
+        serviceType: 'Custom software development',
+        description:
+          lang === 'fr'
+            ? 'Conception et développement d’applications web et mobiles sur mesure pour les professionnels.'
+            : 'Design and development of custom web and mobile apps for professionals.',
+      },
+      {
+        id: 'automation',
+        name: lang === 'fr' ? 'Automatisation des tâches récurrentes' : 'Automation of recurring tasks',
+        serviceType: 'Workflow automation with AI',
+        description:
+          lang === 'fr'
+            ? 'Automatisation des tâches répétitives d’une équipe, avec l’IA quand elle est utile. Prix au forfait.'
+            : 'Automation of a team’s repetitive tasks, with AI where it helps. Fixed price.',
+      },
+    ].map((s) => ({
+      '@type': 'Service',
+      '@id': `https://www.dumastudio.app/#service-${s.id}`,
+      name: s.name,
+      serviceType: s.serviceType,
+      description: s.description,
+      provider: { '@id': 'https://www.dumastudio.app/#org' },
+      areaServed: { '@type': 'Country', name: 'Belgium' },
+      audience: { '@type': 'BusinessAudience', name: 'Professionals, hospitality (HORECA) and other industries' },
+    })),
     {
       '@type': 'WebSite',
       '@id': 'https://www.dumastudio.app/#website',
@@ -87,7 +118,8 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/duma-black.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#0A0A0B" />
 
@@ -121,13 +153,17 @@ const jsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Duma Studio AI" />
+    <meta property="og:locale:alternate" content={lang === 'fr' ? 'en_US' : 'fr_FR'} />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="preload" href="/duma-mark-white.png" as="image" />
 

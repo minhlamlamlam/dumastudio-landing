@@ -15,6 +15,7 @@ export default defineConfig({
   ],
   site: 'https://www.dumastudio.app',
   output: 'static',
+  trailingSlash: 'always',
   build: {
     inlineStylesheets: 'auto',
   },
