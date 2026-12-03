@@ -16,7 +16,7 @@ Site vitrine one-page de **Duma Studio AI** (anciennement « DU MA App Studio »
 - Dégradé animé : [`@shadergradient/react`](https://github.com/ruucm/shadergradient) dans le hero et le bloc contact. Il dépend de three.js, **figé en 0.186** : la 0.187 casse son shader.
 - Logo DU MA en métal liquide : `LiquidMetal` de [`@paper-design/shaders-react`](https://github.com/paper-design/liquid-logo), à partir de `public/duma-mark.png` (le logo sans la ligne « APP STUDIO »).
 - Verre (nav, boutons) : CSS pur (`.glass`). `liquid-glass-js` n'a pas été retenu : il fige une capture de la page via html2canvas, donc ne suit pas un fond animé.
-- Schéma animé du cas concret (outil événementiel : demandes triées → fiche événement → devis → accord → facture) : SVG + CSS dans `Site.astro`.
+- Schéma animé du cas concret : SVG + CSS dans `Site.astro` (voir le guide plus bas).
 
 Tout s'immobilise si `prefers-reduced-motion`.
 
@@ -25,7 +25,7 @@ Tout s'immobilise si `prefers-reduced-motion`.
 1. Nav flottante en verre (Méthode, Cas concret, Projets, Contact, FR/EN)
 2. Hero : accroche, bouton e-mail, logo métal liquide sur dégradé
 3. Méthode en trois étapes (Repérer, Construire, Utiliser)
-4. Cas concret Événements/HORECA : schéma animé + avant/après
+4. Cas concret Événements/HORECA : schéma animé, avant/après, deux encadrés (« Le devis », « La facture »)
 5. Projets en liste (vignette en couleur au survol)
 6. Contact : adresse e-mail sur dégradé
 7. Footer : logo, mentions légales
@@ -42,11 +42,62 @@ Tout s'immobilise si `prefers-reduced-motion`.
 
 **SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter, JSON-LD (Organization, WebSite, CollectionPage avec chaque app). Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
 
+**Cas concret** — un outil interne de gestion des événements et privatisations, de la demande à la facture. Le schéma montre le tri des entrées (formulaire, e-mail, réponse client ; la newsletter est écartée), puis la fiche qui avance : demande reçue, devis PDF en FR/NL/EN, accord du client en ligne, facture d'acompte, envoi par e-mail et Peppol.
+
+Règles de rédaction décidées pour ce cas :
+
+- Signé « Développé pour nos propres établissements » : aucun nom de produit interne, d'établissement, de client ni de logiciel tiers.
+- Aucun chiffre (temps gagné, volumes, pourcentages) : rien n'a été mesuré.
+- Pas de mention d'IA dans ce cas : le tri et les devis fonctionnent par règles, pas par IA.
+- Peppol : écrire « via le logiciel de facturation relié », jamais « certifié Peppol ». La seule donnée légale affichée est l'obligation de facture électronique entre entreprises belges depuis le 1er janvier 2026.
+
 **Points ouverts :**
 
-- Dépendances : Astro 7 depuis décembre 2026, `npm audit` à 0 faille. Tailwind retiré (seul son reset était utilisé, remplacé par quelques lignes dans `src/styles/global.css`). TypeScript reste en 5.x.
+- Teinte du dégradé à valider sur écran réel : elle tirait vers le rouge dans les captures automatiques (réglage : `color1` dans `Fx.tsx`).
+- Poids : le fichier des effets fait environ 1,2 Mo avant compression (three.js). Il se charge après le texte.
+- three.js figé en 0.186 tant que shadergradient ne supporte pas la 0.187. TypeScript reste en 5.x.
+- Image de partage (Open Graph) et favicon : encore les anciens visuels (`dumastudio-logo-transp.png`, `duma-black.png` avec la ligne « APP STUDIO »).
 - URL canonique de la page anglaise en `/en/` alors que hreflang utilise `/en`.
-- `public/panther.png` n'est plus utilisé.
+- Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`.
+
+**Historique**
+
+| Date | Changement |
+|------|------------|
+| Déc. 2026 | Nouvelle marque « Duma Studio AI », one-pager sombre, effets shader, cas concret Événements, Astro 7, Tailwind retiré |
+| Oct. 2026 | Refonte « Kinetic » (palette Nuit cobalt) importée depuis Claude Design |
+
+## Guides
+
+### Modifier un texte
+
+Tous les textes sont dans l'objet `t` de `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN). Modifier les deux fichiers ensemble : ils ont exactement les mêmes clés. Ton : « nous », tutoiement, phrases courtes. Le titre et la description de la page (SEO) sont en bas de ces mêmes fichiers, dans `<Layout title=… description=…>`.
+
+### Ajouter ou retirer un projet
+
+1. Ajouter ou retirer l'entrée dans `projects` des deux fichiers de page (`n`, `name`, `kind`, `href`, `img`, `desc`, et `imgPos` pour le cadrage).
+2. Mettre l'image dans `public/` (format paysage, idéalement `.webp`).
+3. Mettre à jour la liste `hasPart` du JSON-LD dans `src/layouts/Layout.astro`.
+4. Mettre à jour le tableau « Projets présentés » de ce README.
+
+### Changer le cas concret
+
+- Textes : clés `caseLabel`, `caseTitle`, `before`, `after`, `highlights`, `caseNote` et `flow` dans les deux fichiers de page.
+- Schéma : `flow.inputs` (4 étiquettes d'entrée), `flow.card` (titre de la fiche), `flow.fields` (4 étapes cochées l'une après l'autre), `flow.done` (pastille finale).
+- Dans `Site.astro`, `noise` est l'index de l'entrée écartée par le tri (étiquette barrée, fil éteint). Le schéma attend 4 entrées et 4 étapes : les animations `f0…f3` / `c0…c3` et les positions `wireY` sont écrites pour ce nombre.
+
+### Régler les effets
+
+- Dégradé : props de `<ShaderGradient>` dans `src/components/Fx.tsx` (`color1/2/3`, `uSpeed`, `uStrength`, `rotationZ`, `cDistance`). Deux variantes : `hero` et `contact`. L'intensité dans le hero se règle aussi avec `.hero-bg` (opacité et masque) dans `Site.astro`.
+- Logo métal liquide : props de `<LiquidMetal>` (`repetition`, `distortion`, `contour`, `speed`). L'image source est `public/duma-mark.png` : forme noire sur fond transparent, avec une marge autour.
+- Verre : classe `.glass` dans `Site.astro`.
+
+### Pièges connus
+
+- **three.js** : ne pas monter au-delà de 0.186 sans tester, le dégradé devient noir (erreur `cube_uv_reflection_fragment` dans la console).
+- **Marges des paragraphes** : `Site.astro` remet à zéro les marges avec `.duma h1, .duma h2, .duma h3, .duma p`. Une règle à une seule classe (`.ma-classe { margin: … }`) est ignorée ; écrire `.duma .ma-classe`. Même chose pour la couleur des liens (`.duma a`).
+- **Vérifier le rendu** : `npm run build` puis `npm run preview`. Les effets WebGL ne se voient que dans un vrai navigateur.
+- **Déploiement** : tout push sur `main` part en production.
 
 ## Développement
 
