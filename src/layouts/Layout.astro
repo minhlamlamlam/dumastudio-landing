@@ -20,21 +20,22 @@ const jsonLd = {
     {
       '@type': 'Organization',
       '@id': 'https://www.dumastudio.app/#org',
-      name: 'DU MA App Studio',
-      alternateName: 'Duma Studio',
+      name: 'Duma Studio AI',
+      alternateName: ['Duma Studio', 'DU MA App Studio'],
       url: 'https://www.dumastudio.app/',
       logo: ogImage.toString(),
       email: 'support@dumastudio.app',
       foundingDate: '2024',
-      slogan: 'Apps with attitude.',
+      areaServed: { '@type': 'Country', name: 'Belgium' },
+      knowsAbout: ['AI integration', 'Custom software', 'Workflow automation', 'Hospitality (HORECA)'],
       description:
-        'Solo indie app studio building a web app, a mobile app and a mobile game — shipped for fun.',
+        'Belgian AI studio building custom apps and automating recurring tasks for professionals. Born in hospitality (HORECA), open to every industry.',
     },
     {
       '@type': 'WebSite',
       '@id': 'https://www.dumastudio.app/#website',
       url: 'https://www.dumastudio.app/',
-      name: 'DU MA App Studio',
+      name: 'Duma Studio AI',
       inLanguage: lang,
       publisher: { '@id': 'https://www.dumastudio.app/#org' },
     },
@@ -88,15 +89,15 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/duma-black.png" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#11121C" />
+    <meta name="theme-color" content="#0A0A0B" />
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="author" content="DU MA App Studio" />
+    <meta name="author" content="Duma Studio AI" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="keywords" content="Duma Studio, DU MA, app studio, indie apps, Resto1Click, Ça Goutte, Convoi, mobile app, web app, mobile game" />
+    <meta name="keywords" content="Duma Studio AI, Duma Studio, intégrateur IA, automatisation, app sur mesure, HORECA, Belgique, AI integrator, Resto1Click, Ça Goutte, Convoi, mobile app, web app, mobile game" />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Language alternates -->
@@ -108,13 +109,13 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
       rel="stylesheet"
     />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DU MA App Studio" />
+    <meta property="og:site_name" content="Duma Studio AI" />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -128,7 +129,7 @@ const jsonLd = {
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImage} />
 
-    <link rel="preload" href="/duma-white.png" as="image" />
+    <link rel="preload" href="/duma-mark-white.png" as="image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>

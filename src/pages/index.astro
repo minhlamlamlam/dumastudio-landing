@@ -3,72 +3,73 @@ import Layout from '../layouts/Layout.astro';
 import Site from '../components/Site.astro';
 
 const t = {
-  badge: 'DU MA · APP STUDIO · EST. 2024',
-  h1a: 'Apps with',
-  h1b: 'Attitude.',
-  intro: [
-    'Je suis',
-    'un indie coder',
-    "qui utilise l'IA",
-    'pour shipper plus vite.',
-    "Ce n'est pas",
-    'un pitch deck —',
-    "c'est ce que",
-    'je ship vraiment,',
-    'pour le plaisir.',
+  nav: { method: 'Méthode', caseStudy: 'Cas concret', work: 'Projets', contact: 'Contact' },
+  eyebrow: 'Studio IA · Belgique',
+  h1: ['Moins de tâches', 'répétitives.', 'Plus de temps pour ton métier.'],
+  heroSub: 'On conçoit des apps sur mesure et on automatise tes tâches récurrentes avec l’IA.',
+  heroCta: 'Écris-nous',
+  heroLink: 'Voir un cas concret',
+  methodLabel: 'Méthode',
+  methodTitle: ['L’IA peut tout faire, paraît-il.', 'On t’aide à trouver par où commencer.'],
+  steps: [
+    { n: '01', title: 'Repérer', text: 'On cherche avec toi la tâche qui revient sans cesse et qui te coûte du temps.' },
+    { n: '02', title: 'Construire', text: 'Une app sur mesure ou une automatisation. Au forfait, prix fixé avant de démarrer.' },
+    { n: '03', title: 'Utiliser', text: 'Ton équipe s’en sert au quotidien. On ajuste jusqu’à ce que ça roule.' },
   ],
-  pills: ['WEB APP', 'APP MOBILE', 'JEU MOBILE'],
-  work: 'PROJETS',
-  workTitle1: 'Projets',
-  workTitle2: 'sélectionnés',
-  workMeta: '2024–2026 / (03)',
+  caseLabel: 'Cas concret · Événements · HORECA',
+  caseTitle: ['De la demande à la facture,', 'dans un seul outil.'],
+  before: { label: 'Avant', text: 'Les demandes de privatisation arrivaient dans une boîte mail partagée. Réponses écrites à la main, devis et factures dans un autre logiciel.' },
+  after: { label: 'Après', text: 'Chaque demande devient une fiche. Une seule saisie, du premier message à la facture.' },
+  highlights: [
+    { title: 'Le devis', text: 'Construit dans la fiche, envoyé en PDF dans la langue du client. Il le lit sur son téléphone et donne son accord en ligne. Un devis rapide et clair fait souvent la différence.' },
+    { title: 'La facture', text: 'Les lignes du devis deviennent la facture, sans ressaisie. Elle part par e-mail et, pour les entreprises, sur le réseau Peppol via le logiciel de facturation relié.', note: 'Facture électronique obligatoire entre entreprises belges depuis le 1er janvier 2026.' },
+  ],
+  caseNote: 'Développé pour nos propres établissements.',
+  flow: {
+    inputs: ['Formulaire', 'E-mail', 'Réponse client', 'Newsletter'],
+    card: 'Fiche événement',
+    fields: ['Demande reçue', 'Devis PDF · FR · NL · EN', 'Accord du client en ligne', 'Facture d’acompte'],
+    done: 'Envoyée · e-mail + Peppol',
+  },
+  workLabel: 'Projets',
+  workTitle: 'Ce qu’on a déjà mis en ligne.',
   projects: [
     {
       n: '01',
       name: 'Resto1Click',
-      kind: 'WEB APP',
+      kind: 'Web app',
       href: 'https://resto1click.com',
-      visit: 'VISITER resto1click.com',
       img: '/resto1click-card.webp',
       imgPos: 'center 20%',
-      desc:
-        'Les réservations de ton restaurant, sans commission sur tes couverts. Réservation en ligne 24 h/24, plan de salle depuis un croquis, mode service sur tablette — avec le site et le menu QR.',
-      tags: ['0 COMMISSION', 'PLAN DE SALLE', 'SITE + MENU QR'],
+      desc: 'Réservation en ligne pour restaurants, sans commission.',
     },
     {
       n: '02',
-      name: 'Ça Goutte!',
-      kind: 'APP MOBILE',
+      name: 'Ça Goutte!',
+      kind: 'App mobile',
       href: 'https://www.cagoutte.app',
-      visit: 'VISITER cagoutte.app',
       img: '/cagoutte-card.webp',
       imgPos: 'right center',
-      desc:
-        'Suivi de la goutte et des purines avec un coach IA intégré. Note tes repas, ton eau et tes crises — et pose-lui tes questions avant de manger.',
-      tags: ['COACH IA', '1000+ ALIMENTS', 'iOS + ANDROID'],
+      desc: 'Suivi de la goutte avec un coach IA.',
     },
     {
       n: '03',
       name: 'Convoi',
-      kind: 'JEU MOBILE',
+      kind: 'Jeu mobile',
       href: 'https://www.convoi.games',
-      visit: 'VISITER convoi.games',
       img: 'https://www.convoi.games/sans-avec-banner.jpg',
-      desc:
-        'Le jeu des passagers sur l’autoroute. Repère les plaques hors ligne, radar les vraies voitures autour de toi, puis défie-les en duel.',
-      tags: ['MODE HORS LIGNE', 'RADAR LIVE', 'DUELS'],
+      desc: 'Le jeu des passagers sur l’autoroute.',
     },
   ],
-  ctaKicker: 'HECHO PARA CREAR.',
-  ctaTitle1: 'Made to',
-  ctaTitle2: 'create.',
-  ctaText: "Du code, de l'IA, une idée, une app. Construite par passion — elle vit ici.",
+  contactLabel: 'Contact',
+  contactTitle: ['Une tâche te fait perdre du temps ?', 'Parlons-en.'],
+  footNote: 'Né dans l’HORECA, ouvert à tous les secteurs.',
 };
 ---
 
 <Layout
-  title="DU MA App Studio — Apps with attitude | Web, mobile & jeux"
-  description="Studio d'apps indépendant. Resto1Click (réservation sans commission pour restaurants), Ça Goutte (app santé avec coach IA) et Convoi (jeu mobile) — des apps faites avec attitude."
+  title="Duma Studio AI — Apps sur mesure et automatisation IA en Belgique"
+  description="Duma Studio AI conçoit des apps sur mesure et automatise les tâches récurrentes avec l’IA. Studio belge, né dans l’HORECA, ouvert à tous les secteurs."
   lang="fr"
 >
   <Site lang="fr" altHref="/en" altLabel="EN" t={t} />

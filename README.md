@@ -1,25 +1,34 @@
-# DU MA App Studio — Landing
+# Duma Studio AI — site
 
-Site vitrine de **DU MA App Studio** (« Apps with attitude »), bilingue FR/EN.
+Site vitrine one-page de **Duma Studio AI** (anciennement « DU MA App Studio »), bilingue FR/EN.
 
 - **Production :** https://www.dumastudio.app (aussi `dumastudio.app`, `duma.wtf`) — version anglaise sur `/en`
-- **Stack :** Astro 5 (sortie statique) + Tailwind 3, hébergé sur Vercel
+- **Stack :** Astro 7 (sortie statique) + îles React pour les effets WebGL, hébergé sur Vercel (Node 22)
 
-## État des lieux (octobre 2026)
+## État des lieux (décembre 2026)
 
-**Design** — refonte d'après la maquette Claude Design « DU MA Refonte », direction **A · Kinetic**, palette **Nuit cobalt** (fond `#11121C`, accent ambre, cartes corail / lavande / menthe). Polices : Archivo (variante condensée pour les titres) et JetBrains Mono.
+**Marque** — Duma Studio AI : studio belge qui conçoit des apps sur mesure et automatise les tâches récurrentes avec l'IA. Né dans l'HORECA, ouvert à tous les secteurs. On parle en « nous », on tutoie, textes courts. Les anciens slogans (« Apps with attitude », « Made to create ») sont retirés. Pas encore de clients externes : le site ne revendique que du développement interne.
+
+**Design** — one-pager sombre et sobre : fond `#0A0A0B`, texte `#EDEAE4`, un seul accent orange `#FF4A1C`. Polices : Geist, Instrument Serif (italiques d'accent), Geist Mono (étiquettes).
+
+**Effets** (`src/components/Fx.tsx`) :
+
+- Dégradé animé : [`@shadergradient/react`](https://github.com/ruucm/shadergradient) dans le hero et le bloc contact. Il dépend de three.js, **figé en 0.186** : la 0.187 casse son shader.
+- Logo DU MA en métal liquide : `LiquidMetal` de [`@paper-design/shaders-react`](https://github.com/paper-design/liquid-logo), à partir de `public/duma-mark.png` (le logo sans la ligne « APP STUDIO »).
+- Verre (nav, boutons) : CSS pur (`.glass`). `liquid-glass-js` n'a pas été retenu : il fige une capture de la page via html2canvas, donc ne suit pas un fond animé.
+- Schéma animé du cas concret (outil événementiel : demandes triées → fiche événement → devis → accord → facture) : SVG + CSS dans `Site.astro`.
+
+Tout s'immobilise si `prefers-reduced-motion`.
 
 **Structure de la page** (`src/components/Site.astro`) :
 
-1. Nav fixe (logo DU MA, lien Projets, bascule FR/EN)
-2. Hero « APPS WITH / ATTITUDE. » qui glisse au scroll
-3. Bandeau défilant incliné (slogans)
-4. Intro qui s'allume mot par mot au scroll
-5. Projets en cartes plein écran empilées
-6. « MADE TO CREATE. » qui grossit à l'arrivée
-7. Footer : logo DU MA, mentions légales, contact
-
-Les animations sont en JS natif (boucle `requestAnimationFrame` sur les éléments `data-fx`) et désactivées si `prefers-reduced-motion`.
+1. Nav flottante en verre (Méthode, Cas concret, Projets, Contact, FR/EN)
+2. Hero : accroche, bouton e-mail, logo métal liquide sur dégradé
+3. Méthode en trois étapes (Repérer, Construire, Utiliser)
+4. Cas concret Événements/HORECA : schéma animé + avant/après
+5. Projets en liste (vignette en couleur au survol)
+6. Contact : adresse e-mail sur dégradé
+7. Footer : logo, mentions légales
 
 **Projets présentés :**
 
@@ -29,13 +38,13 @@ Les animations sont en JS natif (boucle `requestAnimationFrame` sur les élémen
 | 02 | Ça Goutte! | App mobile | https://www.cagoutte.app |
 | 03 | Convoi | Jeu mobile | https://www.convoi.games |
 
-**Textes :** un objet `t` par langue dans `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN). Les slogans de marque restent en anglais dans les deux langues.
+**Textes :** un objet `t` par langue dans `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN).
 
 **SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter, JSON-LD (Organization, WebSite, CollectionPage avec chaque app). Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
 
 **Points ouverts :**
 
-- Dépendances : à jour en versions mineures. Majeures disponibles non appliquées (Astro 7, Tailwind 4, TypeScript 7). `npm audit` signale des failles dans des outils de build/dev (astro, esbuild, sharp…) — sans impact sur le site publié, qui est du HTML statique ; elles se corrigent avec la montée en Astro 7.
+- Dépendances : Astro 7 depuis décembre 2026, `npm audit` à 0 faille. Tailwind retiré (seul son reset était utilisé, remplacé par quelques lignes dans `src/styles/global.css`). TypeScript reste en 5.x.
 - URL canonique de la page anglaise en `/en/` alors que hreflang utilise `/en`.
 - `public/panther.png` n'est plus utilisé.
 
@@ -57,4 +66,4 @@ L'intégration Git de Vercel déploie automatiquement en production à chaque pu
 - TVA BE1028.727.857
 - Contact : support@dumastudio.app
 
-© 2024–2026 DU MA App Studio. Tous droits réservés.
+© 2024–2026 Duma Studio AI. Tous droits réservés.

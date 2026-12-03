@@ -3,72 +3,73 @@ import Layout from '../../layouts/Layout.astro';
 import Site from '../../components/Site.astro';
 
 const t = {
-  badge: 'DU MA · APP STUDIO · EST. 2024',
-  h1a: 'Apps with',
-  h1b: 'Attitude.',
-  intro: [
-    'I’m',
-    'an indie coder',
-    'who uses AI',
-    'to ship faster.',
-    'This isn’t',
-    'a pitch deck —',
-    'it’s what',
-    'I actually ship,',
-    'for the fun of it.',
+  nav: { method: 'Method', caseStudy: 'Case study', work: 'Work', contact: 'Contact' },
+  eyebrow: 'AI studio · Belgium',
+  h1: ['Fewer', 'repetitive tasks.', 'More time for your craft.'],
+  heroSub: 'We build custom apps and automate your recurring tasks with AI.',
+  heroCta: 'Write to us',
+  heroLink: 'See a real case',
+  methodLabel: 'Method',
+  methodTitle: ['AI can do anything, they say.', 'We help you find where to start.'],
+  steps: [
+    { n: '01', title: 'Spot', text: 'Together we find the task that keeps coming back and eats your time.' },
+    { n: '02', title: 'Build', text: 'A custom app or an automation. Fixed price, agreed before we start.' },
+    { n: '03', title: 'Use', text: 'Your team uses it every day. We adjust until it runs smoothly.' },
   ],
-  pills: ['WEB APP', 'MOBILE APP', 'MOBILE GAME'],
-  work: 'WORK',
-  workTitle1: 'Selected',
-  workTitle2: 'work',
-  workMeta: '2024–2026 / (03)',
+  caseLabel: 'Case study · Events · Hospitality',
+  caseTitle: ['From request to invoice,', 'in one tool.'],
+  before: { label: 'Before', text: 'Private-event requests landed in a shared mailbox. Replies written by hand, quotes and invoices in another piece of software.' },
+  after: { label: 'After', text: 'Every request becomes a record. One entry, from the first message to the invoice.' },
+  highlights: [
+    { title: 'The quote', text: 'Built inside the record, sent as a PDF in the client’s language. They read it on their phone and approve it online. A fast, clear quote often makes the difference.' },
+    { title: 'The invoice', text: 'The quote lines become the invoice, with no retyping. It goes out by e-mail and, for businesses, over the Peppol network through the connected invoicing software.', note: 'E-invoicing has been mandatory between Belgian businesses since 1 January 2026.' },
+  ],
+  caseNote: 'Built for our own venues.',
+  flow: {
+    inputs: ['Web form', 'E-mail', 'Client reply', 'Newsletter'],
+    card: 'Event record',
+    fields: ['Request received', 'PDF quote · FR · NL · EN', 'Client approval online', 'Deposit invoice'],
+    done: 'Sent · e-mail + Peppol',
+  },
+  workLabel: 'Work',
+  workTitle: 'What we have already shipped.',
   projects: [
     {
       n: '01',
       name: 'Resto1Click',
-      kind: 'WEB APP',
+      kind: 'Web app',
       href: 'https://resto1click.com',
-      visit: 'VISIT resto1click.com',
       img: '/resto1click-card.webp',
       imgPos: 'center 20%',
-      desc:
-        'Restaurant bookings with no commission on your covers. 24/7 online booking, a floor plan drawn from your sketch, tablet service mode — plus the website and QR menu.',
-      tags: ['0 COMMISSION', 'FLOOR PLAN', 'SITE + QR MENU'],
+      desc: 'Online booking for restaurants, commission-free.',
     },
     {
       n: '02',
       name: 'Ça Goutte!',
-      kind: 'MOBILE APP',
+      kind: 'Mobile app',
       href: 'https://www.cagoutte.app',
-      visit: 'VISIT cagoutte.app',
       img: '/cagoutte-card.webp',
       imgPos: 'right center',
-      desc:
-        'Gout & purine tracking with a built-in AI coach. Log meals, water and flare-ups — and ask it anything before you eat.',
-      tags: ['AI COACH', '1000+ FOODS', 'iOS + ANDROID'],
+      desc: 'Gout tracking with an AI coach.',
     },
     {
       n: '03',
       name: 'Convoi',
-      kind: 'MOBILE GAME',
+      kind: 'Mobile game',
       href: 'https://www.convoi.games',
-      visit: 'VISIT convoi.games',
       img: 'https://www.convoi.games/sans-avec-banner.jpg',
-      desc:
-        "The highway passengers’ game. Spot plates offline, radar the real cars around you, then challenge them to a duel.",
-      tags: ['OFFLINE PLAY', 'LIVE RADAR', 'CAR DUELS'],
+      desc: 'The highway passengers’ game.',
     },
   ],
-  ctaKicker: 'HECHO PARA CREAR.',
-  ctaTitle1: 'Made to',
-  ctaTitle2: 'create.',
-  ctaText: 'Code, AI, an idea, an app. Built out of passion — it lives here.',
+  contactLabel: 'Contact',
+  contactTitle: ['A task eating your time?', 'Let’s talk.'],
+  footNote: 'Born in hospitality, open to every industry.',
 };
 ---
 
 <Layout
-  title="DU MA App Studio — Apps with attitude | Web, mobile & games"
-  description="Solo indie app studio. Resto1Click (commission-free restaurant bookings), Ça Goutte (AI health coach) and Convoi (mobile game) — apps built with attitude, shipped for fun."
+  title="Duma Studio AI — Custom apps and AI automation in Belgium"
+  description="Duma Studio AI builds custom apps and automates recurring tasks with AI. A Belgian studio, born in hospitality, open to every industry."
   lang="en"
 >
   <Site lang="en" altHref="/" altLabel="FR" t={t} />
