@@ -23,7 +23,7 @@ Tout s'immobilise si `prefers-reduced-motion`.
 **Structure de la page** (`src/components/Site.astro`) :
 
 1. Nav flottante en verre (Méthode, Cas concret, Projets, FAQ, Contact, FR/EN)
-2. Hero : accroche, bouton e-mail, logo métal liquide sur dégradé
+2. Hero : accroche, bouton vers le formulaire, logo métal liquide sur dégradé
 3. Méthode en trois étapes (Repérer, Construire, Utiliser)
 4. Cas concret Événements/HORECA : schéma animé, avant/après, deux encadrés (« Le devis », « La facture »)
 5. Projets en liste (vignette en couleur au survol)
@@ -62,9 +62,9 @@ Règles de rédaction décidées pour ce cas :
 | Cinq causes d'échec des projets IA | Rapport RAND RRA2680-1 (2024). |
 | 34,5 % des entreprises belges (10 personnes ou plus) utilisent l'IA en 2025 | Statbel, enquête TIC 2025. |
 
-Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq` de `Layout.astro`). À revoir quand ces chiffres vieillissent.
+Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq` de `Layout.astro`). À revoir quand ces chiffres vieillissent. Les noms « Claude » et « ChatGPT » sont gardés dans la première question (décision du 4 décembre 2026). La FAQ ne décrit pas le fonctionnement interne de l'outil événementiel.
 
-**Formulaire de contact** — il remplace l'adresse e-mail. Son but est d'évaluer la faisabilité, pas de vendre : l'introduction rappelle qu'un abonnement IA à 20 € ne suffit pas à automatiser un métier. Trois étapes : la tâche (description, fréquence, temps perdu par semaine), le contexte (personnes concernées, où sont les informations, logiciels, résultat idéal), les coordonnées. Pas de question sur le budget.
+**Formulaire de contact** — il remplace l'adresse e-mail. Son but est d'évaluer la faisabilité, pas de vendre : l'introduction rappelle qu'un abonnement IA à 20 € ne suffit pas à automatiser un métier. Trois étapes : la tâche (description, fréquence, temps perdu par semaine), le contexte (personnes concernées, où sont les informations, logiciels, objectif recherché), les coordonnées. Pas de question sur le budget.
 
 - Envoi : `src/pages/api/contact.ts` (seul code serveur du site) valide les champs puis envoie un e-mail à `support@dumastudio.app` par l'API Resend, avec l'adresse du visiteur en réponse.
 - Variables d'environnement Vercel : `RESEND_API_KEY` (obligatoire, type secret, production). Facultatives : `CONTACT_TO`, `CONTACT_FROM` (par défaut `formulaire@dumastudio.app`, domaine à garder validé dans Resend).
@@ -85,6 +85,7 @@ Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq
 
 | Date | Changement |
 |------|------------|
+| Déc. 2026 | FAQ sourcée, formulaire de faisabilité (Resend) à la place de l'e-mail, plus aucune mention de forfait |
 | Déc. 2026 | Nouvelle marque « Duma Studio AI », one-pager sombre, effets shader, cas concret Événements, Astro 7, Tailwind retiré |
 | Oct. 2026 | Refonte « Kinetic » (palette Nuit cobalt) importée depuis Claude Design |
 
