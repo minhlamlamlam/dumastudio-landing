@@ -72,7 +72,7 @@ const jsonLd = {
       publisher: { '@id': 'https://www.dumastudio.app/#org' },
     },
     {
-      '@type': 'CollectionPage',
+      '@type': 'WebPage',
       '@id': canonicalURL.toString(),
       url: canonicalURL.toString(),
       name: title,
@@ -80,35 +80,6 @@ const jsonLd = {
       inLanguage: lang,
       isPartOf: { '@id': 'https://www.dumastudio.app/#website' },
       about: { '@id': 'https://www.dumastudio.app/#org' },
-      hasPart: [
-        {
-          '@type': 'SoftwareApplication',
-          name: 'Resto1Click',
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Web',
-          url: 'https://resto1click.com',
-          description:
-            'Commission-free table booking for restaurants — 24/7 online booking, floor plan from a sketch, tablet service mode, plus the restaurant website and QR menu.',
-        },
-        {
-          '@type': 'MobileApplication',
-          name: 'Ça Goutte!',
-          applicationCategory: 'HealthApplication',
-          operatingSystem: 'iOS, Android',
-          url: 'https://www.cagoutte.app',
-          description:
-            'Gout and purine tracking with a built-in AI coach — log meals, water and flare-ups.',
-        },
-        {
-          '@type': 'MobileApplication',
-          name: 'Convoi',
-          applicationCategory: 'GameApplication',
-          operatingSystem: 'iOS, Android',
-          url: 'https://www.convoi.games',
-          description:
-            "The highway passengers' game — spot plates offline, radar the cars around you, challenge them to a duel.",
-        },
-      ],
     },
     ...(faq.length
       ? [
@@ -145,7 +116,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="author" content="Duma Studio AI" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="keywords" content="Duma Studio AI, Duma Studio, intégrateur IA, automatisation, app sur mesure, HORECA, Belgique, AI integrator, Resto1Click, Ça Goutte, Convoi, mobile app, web app, mobile game" />
+    <meta name="keywords" content="Duma Studio AI, Duma Studio, intégrateur IA, automatisation, app sur mesure, HORECA, Belgique, AI integrator, web app, data entry automation" />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Language alternates -->

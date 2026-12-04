@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Site from '../../components/Site.astro';
 
 const t = {
-  nav: { method: 'Method', caseStudy: 'Case study', work: 'Work', faq: 'FAQ', contact: 'Contact' },
+  nav: { method: 'Method', caseStudy: 'Case study', faq: 'FAQ', contact: 'Contact' },
   eyebrow: 'AI studio · Belgium',
   h1: ['Fewer', 'repetitive tasks.', 'More time for your craft.'],
   heroSub: 'We automate your repetitive tasks, like data entry, and build custom apps with AI.',
@@ -31,36 +31,6 @@ const t = {
     fields: ['Request received', 'PDF quote · FR · NL · EN', 'Client approval online', 'Deposit invoice'],
     done: 'Sent · e-mail + Peppol',
   },
-  workLabel: 'Work',
-  workTitle: 'What we have already shipped.',
-  projects: [
-    {
-      n: '01',
-      name: 'Resto1Click',
-      kind: 'Web app',
-      href: 'https://resto1click.com',
-      img: '/resto1click-card.webp',
-      imgPos: 'center 20%',
-      desc: 'Online booking for restaurants, commission-free.',
-    },
-    {
-      n: '02',
-      name: 'Ça Goutte!',
-      kind: 'Mobile app',
-      href: 'https://www.cagoutte.app',
-      img: '/cagoutte-card.webp',
-      imgPos: 'right center',
-      desc: 'Gout tracking with an AI coach.',
-    },
-    {
-      n: '03',
-      name: 'Convoi',
-      kind: 'Mobile game',
-      href: 'https://www.convoi.games',
-      img: 'https://www.convoi.games/sans-avec-banner.jpg',
-      desc: 'The highway passengers’ game.',
-    },
-  ],
   faqLabel: 'FAQ',
   faqTitle: ['AI, minus the promises.', 'Let’s set the record straight.'],
   faqSource: 'Source',

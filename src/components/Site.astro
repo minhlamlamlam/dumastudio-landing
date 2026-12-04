@@ -1,18 +1,8 @@
 ---
 import { Gradient, LiquidLogo } from './Fx';
 
-interface Project {
-  n: string;
-  name: string;
-  kind: string;
-  href: string;
-  img: string;
-  imgPos?: string;
-  desc: string;
-}
-
 interface Strings {
-  nav: { method: string; caseStudy: string; work: string; faq: string; contact: string };
+  nav: { method: string; caseStudy: string; faq: string; contact: string };
   eyebrow: string;
   h1: string[];
   heroSub: string;
@@ -28,9 +18,6 @@ interface Strings {
   highlights: { title: string; text: string; note?: string }[];
   caseNote: string;
   flow: { inputs: string[]; card: string; fields: string[]; done: string };
-  workLabel: string;
-  workTitle: string;
-  projects: Project[];
   faqLabel: string;
   faqTitle: string[];
   faqSource: string;
@@ -96,7 +83,6 @@ const noise = 3;
     <nav class="nav-links" aria-label={lang === 'fr' ? 'Navigation principale' : 'Main navigation'}>
       <a href="#method" class="hide-s">{t.nav.method}</a>
       <a href="#case" class="hide-s">{t.nav.caseStudy}</a>
-      <a href="#work" class="hide-s">{t.nav.work}</a>
       <a href="#faq" class="hide-s">{t.nav.faq}</a>
       <a href="#contact">{t.nav.contact}</a>
       <a href={altHref} class="lang" aria-label={`Switch to ${altLabel}`}>{altLabel}</a>
@@ -194,26 +180,6 @@ const noise = 3;
       ))}
     </div>
     <p class="case-note mono rv">{t.caseNote}</p>
-  </section>
-
-  <section id="work" class="sec work">
-    <div class="sec-head rv">
-      <span class="label">{t.workLabel}</span>
-      <h2>{t.workTitle}</h2>
-    </div>
-    <div class="rows">
-      {t.projects.map((p) => (
-        <a href={p.href} target="_blank" rel="noopener" class="row rv">
-          <span class="mono row-n">{p.n}</span>
-          <h3>{p.name}</h3>
-          <p class="row-desc">{p.desc}<span class="mono">{p.kind}</span></p>
-          <div class="thumb">
-            <img src={p.img} alt={p.name} loading="lazy" decoding="async" style={p.imgPos ? `object-position:${p.imgPos}` : undefined} />
-          </div>
-          <span class="row-go" aria-hidden="true">↗</span>
-        </a>
-      ))}
-    </div>
   </section>
 
   <section id="faq" class="sec faq">
@@ -578,20 +544,6 @@ const noise = 3;
   .hl-col .mono { margin-top: auto; padding-top: 10px; text-transform: none; letter-spacing: 0; font-size: 12px; }
   .duma .case-note { margin-top: 36px; }
 
-  /* Work */
-  .rows { border-top: 1px solid var(--line); }
-  .row {
-    display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1fr) 220px 32px; gap: 24px; align-items: center;
-    padding: 26px 0; border-bottom: 1px solid var(--line); transition: padding .35s ease, background .35s;
-  }
-  .row:hover { padding-left: 14px; padding-right: 14px; background: rgba(255, 255, 255, .025); }
-  .row h3 { font-weight: 500; font-size: clamp(30px, 4.4vw, 68px); letter-spacing: -.045em; line-height: 1; }
-  .duma .row-desc { display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1.4; color: rgba(237, 234, 228, .75); }
-  .thumb { aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #151517; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); opacity: .75; transition: filter .5s ease, opacity .5s ease, transform .7s ease; }
-  .row:hover .thumb img { filter: none; opacity: 1; transform: scale(1.05); }
-  .row-go { font-size: 22px; color: var(--dim); transition: color .25s, transform .25s; justify-self: end; }
-  .row:hover .row-go { color: var(--acc); transform: translate(3px, -3px); }
 
   /* FAQ */
   .qa { border-top: 1px solid var(--line); max-width: 1040px; }
@@ -705,13 +657,6 @@ const noise = 3;
     .contact { grid-template-columns: 1fr; }
     .ba-col, .ba-col + .ba-col { padding: 24px 0 0; border-left: 0; }
     .ba-col + .ba-col { margin-top: 24px; border-top: 1px solid var(--line); }
-    .row { grid-template-columns: 32px 1fr 24px; gap: 10px 14px; }
-    .row h3 { grid-column: 2; }
-    .row-go { grid-column: 3; grid-row: 1; }
-    .row-desc { grid-column: 2 / -1; }
-    .thumb { grid-column: 2 / -1; }
-    .row:hover { padding-left: 0; padding-right: 0; }
-    .thumb img { filter: none; opacity: 1; }
   }
   @media (max-width: 640px) {
     .hide-s { display: none; }

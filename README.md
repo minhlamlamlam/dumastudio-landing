@@ -22,26 +22,17 @@ Tout s'immobilise si `prefers-reduced-motion`.
 
 **Structure de la page** (`src/components/Site.astro`) :
 
-1. Nav flottante en verre (Méthode, Cas concret, Projets, FAQ, Contact, FR/EN)
+1. Nav flottante en verre (Méthode, Cas concret, FAQ, Contact, FR/EN)
 2. Hero : accroche, bouton vers le formulaire, logo métal liquide sur dégradé
 3. Méthode en trois étapes (Repérer, Construire, Utiliser)
 4. Cas concret Événements/HORECA : schéma animé, avant/après, deux encadrés (« Le devis », « La facture »)
-5. Projets en liste (vignette en couleur au survol)
-6. FAQ « L'IA, sans les promesses » : 9 questions en accordéon
-7. Contact : formulaire de faisabilité en trois étapes, sur dégradé
-8. Footer : logo, mentions légales
-
-**Projets présentés :**
-
-| # | Projet | Type | URL |
-|---|--------|------|-----|
-| 01 | Resto1Click | Web app | https://resto1click.com |
-| 02 | Ça Goutte! | App mobile | https://www.cagoutte.app |
-| 03 | Convoi | Jeu mobile | https://www.convoi.games |
+5. FAQ « L'IA, sans les promesses » : 9 questions en accordéon
+6. Contact : formulaire de faisabilité en trois étapes, sur dégradé
+7. Footer : logo, mentions légales
 
 **Textes :** un objet `t` par langue dans `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN).
 
-**SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter (image `og.jpg` 1200 × 630), JSON-LD (Organization, deux Service, WebSite, CollectionPage avec chaque app). Adresses avec barre finale partout (`/en/`) : `trailingSlash` dans `astro.config.mjs` et `vercel.json`. Domaines secondaires (`dumastudio.app`, `duma.wtf`) en redirection 301 vers `www.dumastudio.app`, réglée dans Vercel. Favicon et icônes générés à partir du logo sans « APP STUDIO ». Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
+**SEO / GEO** (`src/layouts/Layout.astro`) : URL canonique, hreflang fr/en/x-default, Open Graph / Twitter (image `og.jpg` 1200 × 630), JSON-LD (Organization, deux Service, WebSite, WebPage, FAQPage). Adresses avec barre finale partout (`/en/`) : `trailingSlash` dans `astro.config.mjs` et `vercel.json`. Domaines secondaires (`dumastudio.app`, `duma.wtf`) en redirection 301 vers `www.dumastudio.app`, réglée dans Vercel. Favicon et icônes générés à partir du logo sans « APP STUDIO ». Sitemap généré par `@astrojs/sitemap`, référencé dans `public/robots.txt`. Domaine de référence : `site` dans `astro.config.mjs`.
 
 **Cas concret** — un outil interne de gestion des événements et privatisations, de la demande à la facture. Le schéma montre le tri des entrées (formulaire, e-mail, réponse client ; la newsletter est écartée), puis la fiche qui avance : demande reçue, devis PDF en FR/NL/EN, accord du client en ligne, facture d'acompte, envoi par e-mail et Peppol.
 
@@ -79,12 +70,13 @@ Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq
 - three.js figé en 0.186 tant que shadergradient ne supporte pas la 0.187. TypeScript reste en 5.x.
 - Image de partage `public/og.jpg` en français uniquement (servie aussi sur `/en/`).
 - SEO de fond : pas de ville, une seule page (la FAQ a porté le texte à environ 820 mots).
-- Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-black.png`, `dumastudio-logo-transp.png` (ancienne image de partage, gardée pour les anciens liens), `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`.
+- Fichiers de `public/` qui ne servent plus à la page : `panther.png`, `duma-white.png`, `duma-black.png`, `dumastudio-logo-transp.png` (ancienne image de partage, gardée pour les anciens liens), `duma-darklight_compatible.png`, `resto1click-logo.png`, `cagoutte-logo-final.png`, et les vignettes de l'ancienne section Projets (`resto1click-card.webp`, `cagoutte-card.webp`).
 
 **Historique**
 
 | Date | Changement |
 |------|------------|
+| Déc. 2026 | Section « Projets » retirée (Resto1Click, Ça Goutte!, Convoi) : elle ne reflétait pas le travail vendu |
 | Déc. 2026 | FAQ sourcée, formulaire de faisabilité (Resend) à la place de l'e-mail, plus aucune mention de forfait |
 | Déc. 2026 | Nouvelle marque « Duma Studio AI », one-pager sombre, effets shader, cas concret Événements, Astro 7, Tailwind retiré |
 | Oct. 2026 | Refonte « Kinetic » (palette Nuit cobalt) importée depuis Claude Design |
@@ -94,13 +86,6 @@ Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq
 ### Modifier un texte
 
 Tous les textes sont dans l'objet `t` de `src/pages/index.astro` (FR) et `src/pages/en/index.astro` (EN). Modifier les deux fichiers ensemble : ils ont exactement les mêmes clés. Ton : « nous », tutoiement, phrases courtes. Le titre et la description de la page (SEO) sont en bas de ces mêmes fichiers, dans `<Layout title=… description=…>`.
-
-### Ajouter ou retirer un projet
-
-1. Ajouter ou retirer l'entrée dans `projects` des deux fichiers de page (`n`, `name`, `kind`, `href`, `img`, `desc`, et `imgPos` pour le cadrage).
-2. Mettre l'image dans `public/` (format paysage, idéalement `.webp`).
-3. Mettre à jour la liste `hasPart` du JSON-LD dans `src/layouts/Layout.astro`.
-4. Mettre à jour le tableau « Projets présentés » de ce README.
 
 ### Modifier la FAQ
 

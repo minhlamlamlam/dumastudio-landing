@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Site from '../components/Site.astro';
 
 const t = {
-  nav: { method: 'Méthode', caseStudy: 'Cas concret', work: 'Projets', faq: 'FAQ', contact: 'Contact' },
+  nav: { method: 'Méthode', caseStudy: 'Cas concret', faq: 'FAQ', contact: 'Contact' },
   eyebrow: 'Studio IA · Belgique',
   h1: ['Moins de tâches', 'répétitives.', 'Plus de temps pour ton métier.'],
   heroSub: 'On automatise tes tâches répétitives, comme l’encodage, et on conçoit des apps sur mesure avec l’IA.',
@@ -31,36 +31,6 @@ const t = {
     fields: ['Demande reçue', 'Devis PDF · FR · NL · EN', 'Accord du client en ligne', 'Facture d’acompte'],
     done: 'Envoyée · e-mail + Peppol',
   },
-  workLabel: 'Projets',
-  workTitle: 'Ce qu’on a déjà mis en ligne.',
-  projects: [
-    {
-      n: '01',
-      name: 'Resto1Click',
-      kind: 'Web app',
-      href: 'https://resto1click.com',
-      img: '/resto1click-card.webp',
-      imgPos: 'center 20%',
-      desc: 'Réservation en ligne pour restaurants, sans commission.',
-    },
-    {
-      n: '02',
-      name: 'Ça Goutte!',
-      kind: 'App mobile',
-      href: 'https://www.cagoutte.app',
-      img: '/cagoutte-card.webp',
-      imgPos: 'right center',
-      desc: 'Suivi de la goutte avec un coach IA.',
-    },
-    {
-      n: '03',
-      name: 'Convoi',
-      kind: 'Jeu mobile',
-      href: 'https://www.convoi.games',
-      img: 'https://www.convoi.games/sans-avec-banner.jpg',
-      desc: 'Le jeu des passagers sur l’autoroute.',
-    },
-  ],
   faqLabel: 'FAQ',
   faqTitle: ['L’IA, sans les promesses.', 'Remettons les pendules à l’heure.'],
   faqSource: 'Source',
