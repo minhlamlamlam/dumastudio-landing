@@ -76,7 +76,7 @@ export const POST: APIRoute = async ({ request }) => {
     ['Personnes concernées', d.people],
     ['Où sont les informations', d.sources.join(', ') || '—'],
     ['Logiciels utilisés', d.tools || '—'],
-    ['Résultat idéal', d.goal || '—'],
+    ['Objectif recherché', d.goal || '—'],
     ['Nom', d.name],
     ['Société', d.company],
     ['Secteur', d.sector],
