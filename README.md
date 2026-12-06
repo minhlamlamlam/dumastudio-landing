@@ -58,7 +58,7 @@ Les réponses sont aussi publiées en données structurées `FAQPage` (prop `faq
 **Formulaire de contact** — il remplace l'adresse e-mail. Son but est d'évaluer la faisabilité, pas de vendre : l'introduction rappelle qu'un abonnement IA à 20 € ne suffit pas à automatiser un métier. Trois étapes : la tâche (description, fréquence, temps perdu par semaine), le contexte (personnes concernées, où sont les informations, logiciels, objectif recherché), les coordonnées. Pas de question sur le budget.
 
 - Envoi : `src/pages/api/contact.ts` (seul code serveur du site) valide les champs puis envoie un e-mail à `support@dumastudio.app` par l'API Resend, avec l'adresse du visiteur en réponse.
-- Variables d'environnement Vercel : `RESEND_API_KEY` (obligatoire, type secret, production). Facultatives : `CONTACT_TO`, `CONTACT_FROM` (par défaut `formulaire@dumastudio.app`, domaine à garder validé dans Resend).
+- Variables d'environnement Vercel : `RESEND_API_KEY` (obligatoire, type secret, production). `CONTACT_TO` : destinataires, séparés par des virgules (réglé dans Vercel pour envoyer aussi une copie à une adresse personnelle ; sans cette variable, seul `support@dumastudio.app` reçoit). Facultative : `CONTACT_FROM` (par défaut `formulaire@dumastudio.app`, domaine à garder validé dans Resend).
 - Anti-spam : champ piège `website` et contrôle de l'origine. Pas de limite de débit.
 - Resend est utilisé avec le compte existant, pas via la Marketplace Vercel (qui imposait une offre payante).
 

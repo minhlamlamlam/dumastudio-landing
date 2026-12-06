@@ -4,7 +4,12 @@ import type { APIRoute } from 'astro';
 // e-mails it to the studio through Resend. Needs RESEND_API_KEY in Vercel.
 export const prerender = false;
 
-const TO = import.meta.env.CONTACT_TO ?? 'support@dumastudio.app';
+// CONTACT_TO may hold several addresses separated by commas (set in Vercel, not here:
+// the repository is public).
+const TO = (import.meta.env.CONTACT_TO ?? 'support@dumastudio.app')
+  .split(',')
+  .map((a: string) => a.trim())
+  .filter(Boolean);
 const FROM = import.meta.env.CONTACT_FROM ?? 'Duma Studio AI <formulaire@dumastudio.app>';
 const ALLOWED_HOSTS = ['www.dumastudio.app', 'dumastudio.app', 'localhost', '127.0.0.1'];
 
@@ -92,7 +97,7 @@ export const POST: APIRoute = async ({ request }) => {
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: FROM,
-      to: [TO],
+      to: TO,
       reply_to: d.email,
       subject: `Demande de faisabilité — ${d.company} (${d.sector})`,
       text,
